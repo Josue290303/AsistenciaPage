@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Sistema de Asistencia - Josue</title>
+<link rel="stylesheet" href="styles.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+
+
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <button onclick="logout()">Cerrar Sesión</button>
+
+    <h1>Sistema de Asistencia</h1>
+
+    <div class="card">
+        <label>Seleccionar Mes:</label>
+        <input type="month" id="mesSelector" onchange="cambiarMes()">
+    </div>
+
+    <div class="card">
+        <label>Fecha:</label>
+        <input type="date" id="fecha">
+
+        <h3>Turno Mañana</h3>
+        <input type="time" id="ingresoManana">
+        <input type="time" id="salidaManana">
+
+        <h3>Turno Tarde</h3>
+        <input type="time" id="ingresoTarde">
+        <input type="time" id="salidaTarde">
+
+        <button onclick="registrar()">Registrar</button>
+    </div>
+
+    <div class="dashboard card">
+        <h2>Resumen del Mes</h2>
+        <p id="resumen"></p>
+        <div class="barra">
+            <div id="progreso"></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Gráfico Mensual</h3>
+        <canvas id="grafico" height="200"></canvas>
+    </div>
+
+    <button onclick="exportarCSV()">Exportar Excel</button>
+
+    <table id="tabla">
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Horas</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+
+<script>
+if(localStorage.getItem("auth")!=="true"){
+    window.location.href="login.html";
+}
+</script>
+
+</body>
+</html>
